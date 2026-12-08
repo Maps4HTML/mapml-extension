@@ -23,7 +23,7 @@ document.addEventListener("readystatechange", () => {
         "btnExitFullScreen", "btnLocTrackOn", "btnMyLocTrackOn", 
         "btnLocTrackOff", "btnLocTrackLastKnown", "btnMyLastKnownLocTrackOn",
         "btnFocusMap", "btnPrevFeature", "btnNextFeature", "btnFocusControls",
-        "btnLayers", "btnClosePopup", "btnClose", "altCGLogo", "lcSublayers",
+        "btnLayers", "btnClosePopup", "btnClose", "altCGLogo", "attrCG", "lcSublayers",
         "dfMap", "scaleCentimetersTo", "scaleInchesTo", "scaleMeters",
         "scaleKilometers", "scaleFeet", "scaleMiles",
         "amZoom", "amColumn", "amRow", "amMaxZoom", "amMinZoom", "amZoomedOut", 

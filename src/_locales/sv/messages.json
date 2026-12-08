@@ -217,6 +217,9 @@
   "altCGLogo": {
     "message": "Logotyp för W3C:s community- och affärsgrupper"
   },
+  "attrCG": {
+    "message": "Communitygruppen Maps for HTML"
+  },
   "kbdShortcuts": {
     "message": "Kortkommandon"
   },

@@ -167,6 +167,9 @@
   "altCGLogo": {
     "message": "Logo des groupes communautaires et d'affaires du W3C"
   },
+  "attrCG": {
+    "message": "Groupe communautaire Maps for HTML"
+  },
   "amZoom" : {
     "message" : "Niveau de zoom"
   },

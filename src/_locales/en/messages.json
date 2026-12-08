@@ -166,6 +166,9 @@
   "altCGLogo": {
     "message": "W3C Community and Business Groups logo"
   },
+  "attrCG": {
+    "message": "Maps for HTML Community Group"
+  },
   "amZoom": {
     "message": "zoom level"
   },
