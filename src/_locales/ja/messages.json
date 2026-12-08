@@ -76,6 +76,9 @@
   "lcOpacity": {
     "message": "不透明度"
   },
+  "lcSublayers": {
+    "message": "サブレイヤー"
+  },
   "btnZoomIn": {
     "message": "拡大"
   },
@@ -151,6 +154,18 @@
   "btnNextFeature": {
     "message": "次のフィーチャー"
   },
+  "btnLayers": {
+    "message": "レイヤー"
+  },
+  "btnClosePopup": {
+    "message": "ポップアップを閉じる"
+  },
+  "btnClose": {
+    "message": "閉じる"
+  },
+  "altCGLogo": {
+    "message": "W3Cコミュニティ・ビジネスグループのロゴ"
+  },
   "amZoom": {
     "message": "ズームレベル"
   },
@@ -183,6 +198,24 @@
   },
   "amSouthBound": {
     "message": "南の境界に到達、南へのパン無効"
+  },
+  "scaleCentimetersTo": {
+    "message": "センチメートルで"
+  },
+  "scaleInchesTo": {
+    "message": "インチで"
+  },
+  "scaleMeters": {
+    "message": "メートル"
+  },
+  "scaleKilometers": {
+    "message": "キロメートル"
+  },
+  "scaleFeet": {
+    "message": "フィート"
+  },
+  "scaleMiles": {
+    "message": "マイル"
   },
   "kbdShortcuts": {
     "message": "キーボードショートカット"
@@ -234,6 +267,9 @@
   },
   "dfFeatureCaption": {
     "message": "フィーチャー"
+  },
+  "dfMap": {
+    "message": "インタラクティブ地図"
   },
   "popupZoom": {
     "message": "ここにズーム"
