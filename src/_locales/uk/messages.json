@@ -77,6 +77,9 @@
   "lcOpacity": {
     "message": "Прозорість"
   },
+  "lcSublayers": {
+    "message": "Підшари"
+  },
 
   "btnZoomIn": {
     "message": "Збільшити"
@@ -153,6 +156,21 @@
   "btnNextFeature": {
     "message": "Наступна Функція"
   },
+  "btnLayers": {
+    "message": "Шари"
+  },
+  "btnClosePopup": {
+    "message": "Закрити спливне вікно"
+  },
+  "btnClose": {
+    "message": "Закрити"
+  },
+  "altCGLogo": {
+    "message": "Логотип спільнот і бізнес-груп W3C"
+  },
+  "attrCG": {
+    "message": "Група спільноти Maps for HTML"
+  },
   "amZoom": {
     "message": "рівень масштабування"
   },
@@ -185,6 +203,24 @@
   },
   "amSouthBound": {
     "message": "Досягнуто південного напрямку, панорамування на південь вимкнено"
+  },
+  "scaleCentimetersTo": {
+    "message": "сантиметрів відповідають"
+  },
+  "scaleInchesTo": {
+    "message": "дюймів відповідають"
+  },
+  "scaleMeters": {
+    "message": "метрам"
+  },
+  "scaleKilometers": {
+    "message": "кілометрам"
+  },
+  "scaleFeet": {
+    "message": "футам"
+  },
+  "scaleMiles": {
+    "message": "милям"
   },
   "kbdShortcuts": {
     "message": "Комбінації клавіш"
@@ -236,6 +272,9 @@
   },
   "dfFeatureCaption": {
     "message": "Об'єкт"
+  },
+  "dfMap": {
+    "message": "Інтерактивна мапа"
   },
   "popupZoom": {
     "message": "Наблизити сюди"

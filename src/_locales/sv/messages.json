@@ -76,6 +76,9 @@
   "lcOpacity": {
     "message": "Opacitet"
   },
+  "lcSublayers": {
+    "message": "Underlager"
+  },
   "btnZoomIn": {
     "message": "Zooma in"
   },
@@ -172,6 +175,24 @@
   "amSouthBound": {
     "message": "Nått södra gränsen, panorering söderut inaktiverad"
   },
+  "scaleCentimetersTo": {
+    "message": "centimeter motsvarar"
+  },
+  "scaleInchesTo": {
+    "message": "tum motsvarar"
+  },
+  "scaleMeters": {
+    "message": "meter"
+  },
+  "scaleKilometers": {
+    "message": "kilometer"
+  },
+  "scaleFeet": {
+    "message": "fot"
+  },
+  "scaleMiles": {
+    "message": "engelska mil"
+  },
   "btnFocusMap": {
     "message": "Fokuskarta"
   },
@@ -183,6 +204,21 @@
   },
   "btnNextFeature": {
     "message": "Nästa Funktion"
+  },
+  "btnLayers": {
+    "message": "Lager"
+  },
+  "btnClosePopup": {
+    "message": "Stäng popup-fönstret"
+  },
+  "btnClose": {
+    "message": "Stäng"
+  },
+  "altCGLogo": {
+    "message": "Logotyp för W3C:s community- och affärsgrupper"
+  },
+  "attrCG": {
+    "message": "Communitygruppen Maps for HTML"
   },
   "kbdShortcuts": {
     "message": "Kortkommandon"
@@ -234,6 +270,9 @@
   },
   "dfFeatureCaption": {
     "message": "Geografiskt objekt"
+  },
+  "dfMap": {
+    "message": "Interaktiv karta"
   },
   "popupZoom": {
     "message": "Zooma hit"

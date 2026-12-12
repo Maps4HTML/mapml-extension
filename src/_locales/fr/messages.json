@@ -76,6 +76,9 @@
   "lcOpacity": {
     "message": "Opacité"
   },
+  "lcSublayers": {
+    "message": "Sous-couches"
+  },
 
   "btnZoomIn": {
     "message": "Zoomer"
@@ -152,6 +155,21 @@
   "btnNextFeature": {
     "message": "Fonctionnalité Suivante"
   },
+  "btnLayers": {
+    "message": "Couches"
+  },
+  "btnClosePopup": {
+    "message": "Fermer la fenêtre contextuelle"
+  },
+  "btnClose": {
+    "message": "Fermer"
+  },
+  "altCGLogo": {
+    "message": "Logo des groupes communautaires et d'affaires du W3C"
+  },
+  "attrCG": {
+    "message": "Groupe communautaire Maps for HTML"
+  },
   "amZoom" : {
     "message" : "Niveau de zoom"
   },
@@ -185,6 +203,24 @@
   "amSouthBound": {
     "message": "Atteint la limite sud, déplacement vers le sud désactivé"
   },
+  "scaleCentimetersTo": {
+    "message": "centimètres pour"
+  },
+  "scaleInchesTo": {
+    "message": "pouces pour"
+  },
+  "scaleMeters": {
+    "message": "mètres"
+  },
+  "scaleKilometers": {
+    "message": "kilomètres"
+  },
+  "scaleFeet": {
+    "message": "pieds"
+  },
+  "scaleMiles": {
+    "message": "milles"
+  },
   "kbdShortcuts": {
     "message": "Raccourcis clavier"
   },
@@ -213,7 +249,7 @@
     "message": "Zoom avant/arrière 3 niveaux"
   },
   "kbdFocusMap": {
-    "message": "Centrer la cartehow a"
+    "message": "Centrer la carte"
   },
   "kbdFocusControls": {
     "message": "Centrer les contrôles"
@@ -235,6 +271,9 @@
   },
   "dfFeatureCaption": {
     "message": "Élément géographique"
+  },
+  "dfMap": {
+    "message": "Carte interactive"
   },
   "popupZoom": {
     "message": "Zoomer ici"

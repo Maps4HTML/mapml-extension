@@ -76,6 +76,9 @@
   "lcOpacity": {
     "message": "Opacity"
   },
+  "lcSublayers": {
+    "message": "Sub-layers"
+  },
   "btnZoomIn": {
     "message": "Zoom in"
   },
@@ -151,6 +154,21 @@
   "btnNextFeature": {
     "message": "Next Feature"
   },
+  "btnLayers": {
+    "message": "Layers"
+  },
+  "btnClosePopup": {
+    "message": "Close popup"
+  },
+  "btnClose": {
+    "message": "Close"
+  },
+  "altCGLogo": {
+    "message": "W3C Community and Business Groups logo"
+  },
+  "attrCG": {
+    "message": "Maps for HTML Community Group"
+  },
   "amZoom": {
     "message": "zoom level"
   },
@@ -183,6 +201,24 @@
   },
   "amSouthBound": {
     "message": "Reached south bound, panning south disabled"
+  },
+  "scaleCentimetersTo": {
+    "message": "centimeters to"
+  },
+  "scaleInchesTo": {
+    "message": "inches to"
+  },
+  "scaleMeters": {
+    "message": "meters"
+  },
+  "scaleKilometers": {
+    "message": "kilometers"
+  },
+  "scaleFeet": {
+    "message": "feet"
+  },
+  "scaleMiles": {
+    "message": "miles"
   },
   "kbdShortcuts": {
     "message": "Keyboard shortcuts"
@@ -234,6 +270,9 @@
   },
   "dfFeatureCaption": {
     "message": "Feature"
+  },
+  "dfMap": {
+    "message": "Interactive map"
   },
   "popupZoom": {
     "message": "Zoom to here"
