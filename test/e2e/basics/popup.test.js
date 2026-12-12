@@ -16,6 +16,11 @@ test.describe("Popup test", () => {
         await page.goto('chrome-extension://' + id +'/popup.html');
     });
 
+    // The popup saves options to chrome.storage asynchronously; a page opened
+    // before the save lands still gets the old ones.
+    const savedOption = (name) => page.evaluate((n) => new Promise((resolve) =>
+        chrome.storage.local.get("options", (o) => resolve(o.options?.[n]))), name);
+
     test.afterAll(async () => {
         await context.close();
     });
@@ -89,6 +94,7 @@ test.describe("Popup test", () => {
         await page.keyboard.press("Enter");
         await page.keyboard.press("ArrowDown");
         await page.keyboard.press("Enter");
+        await expect.poll(() => savedOption("defaultLocCoor")).toBe("pcrs");
 
         let newPage = await context.newPage();
         await newPage.goto("test/e2e/basics/popup.test.html", { waitUntil: "load" });
@@ -120,6 +126,7 @@ test.describe("Popup test", () => {
         await page.keyboard.press("Enter");
         await page.keyboard.press("ArrowDown");
         await page.keyboard.press("Enter");
+        await expect.poll(() => savedOption("defaultExtCoor")).toBe("gcrs");
 
         let newPage = await context.newPage();
         await newPage.goto("test/e2e/basics/popup.test.html", { waitUntil: "load" });
@@ -132,7 +139,11 @@ test.describe("Popup test", () => {
         await newPage.keyboard.press("Enter");
 
         let text = await newPage.evaluate(() => navigator.clipboard.readText());
-        let expected = `<map-meta name=\"extent\" content=\"top-left-longitude=-76.57882690429689, top-left-latitude=45.74644367422244, bottom-right-longitude=-74.82101440429689, bottom-right-latitude=45.052180659942316\"></map-meta>`;
-        expect(text).toEqual(expected);
+        // Compared to 9 decimal places: the last digits differ between Chromium versions.
+        expect(text).toMatch(/^<map-meta name="extent" content="[^"]*"><\/map-meta>$/);
+        const extent = text.match(/content="([^"]*)"/)[1].split(", ").map((p) => p.split("="));
+        expect(extent.map(([name]) => name)).toEqual(["top-left-longitude", "top-left-latitude", "bottom-right-longitude", "bottom-right-latitude"]);
+        const expected = [-76.57882690429689, 45.74644367422244, -74.82101440429689, 45.052180659942316];
+        extent.forEach(([, value], i) => expect(+value).toBeCloseTo(expected[i], 9));
     });
 });
