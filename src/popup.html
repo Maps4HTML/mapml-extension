@@ -72,6 +72,37 @@
       </div>
     </div>
   </div>
+  <div class="card">
+    <div class="card-body">
+      <h6 class="card-title">Language</h6>
+      <div>
+        <label class="form-label" for="mapLanguage">Map language: </label>
+        <select class="form-select form-select-sm" id="mapLanguage" aria-describedby="mapLanguageHelp">
+          <option value="" selected>Browser (Default)</option>
+          <option value="en" lang="en">English</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="sv" lang="sv">Svenska</option>
+          <option value="uk" lang="uk">Українська</option>
+          <option value="other">Other…</option>
+        </select>
+        <div id="mapLanguageOther" hidden>
+          <label class="form-label" for="mapLanguageTag">Language tag: </label>
+          <input class="form-control form-control-sm" type="text" id="mapLanguageTag"
+                 placeholder="e.g. de, fr-CA" autocomplete="off" spellcheck="false"
+                 aria-describedby="mapLanguageTagHelp">
+          <div class="form-text" id="mapLanguageTagHelp">
+            The map's language, for its hreflang choices; its controls are in
+            that language if the extension has it, else in English.
+          </div>
+        </div>
+        <div class="form-text" id="mapLanguageHelp">
+          Instead of the browser's language, for maps whose page doesn't set
+          lang="en" or lang="fr". Applies when the page reloads.
+        </div>
+      </div>
+    </div>
+  </div>
 
 
 </div>

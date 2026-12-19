@@ -53,6 +53,8 @@ function registerContentScripts() {
       runAt: "document_start",
       id: "content",
       matches: [ "<all_urls>" ],
+      // maps are often in iframes, e.g. side by side comparisons
+      allFrames: true,
       js: [ "content.js" ]
     },
     {
