@@ -1,5 +1,6 @@
 import { test, expect, chromium } from '@playwright/test';
 import path from 'path';
+import fs from 'fs';
 
 test.describe("Locale Tests", () => {
   let page;
@@ -77,5 +78,90 @@ test.describe("Other Locale Tests", () => {
     );
     
     expect(reloadTitle).toBe("Läs In Igen");
+  });
+});
+
+// The popup's "Map language" stands in for the browser's language: the
+// extension injects the chosen language's messages, and its tag as the
+// locale's lang (which maps choose <map-link hreflang> alternatives by).
+test.describe("Map language chosen in the popup", () => {
+  let context, background, popup, page;
+  const RELOAD = "xpath=//html/body/mapml-viewer >> css=div > div.leaflet-control-container > div.leaflet-top.leaflet-left > div.mapml-reload-button.leaflet-bar.leaflet-control > button";
+  const message = (lang, key) =>
+    JSON.parse(fs.readFileSync(path.join(__dirname, `../../../src/_locales/${lang}/messages.json`), 'utf-8'))[key].message;
+
+  test.beforeAll(async () => {
+    context = await chromium.launchPersistentContext('', { locale: 'en-US' });
+    [background] = context.serviceWorkers();
+    if (!background)
+      background = await context.waitForEvent("serviceworker");
+    const id = background.url().split("/")[2];
+    popup = await context.newPage();
+    await popup.goto('chrome-extension://' + id + '/popup.html', { waitUntil: "load" });
+    page = await context.newPage();
+  });
+
+  test.afterAll(async () => {
+    await context.close();
+  });
+
+  // what is stored; read from the service worker, as the popup reloads the
+  // active tab, which here is the popup itself
+  const storedLang = () =>
+    background.evaluate(() => chrome.storage.local.get("mapLocale").then((o) => o.mapLocale?.lang));
+
+  // the locale the map was given, once the choice is stored
+  async function chooseAndLoad(value, tag) {
+    await popup.bringToFront();
+    await popup.selectOption("#mapLanguage", value);
+    if (tag) {
+      await popup.fill("#mapLanguageTag", tag);
+      await popup.press("#mapLanguageTag", "Tab");
+    }
+    await expect
+      .poll(storedLang)
+      .toBe(tag || value || undefined);
+    await page.goto("test/e2e/basics/locale.html", { waitUntil: "load" });
+    await page.waitForTimeout(500);
+    return {
+      lang: await page.evaluate(() => M.options.locale.lang),
+      reload: await page.$eval(RELOAD, (button) => button.title)
+    };
+  }
+
+  test("A listed language", async () => {
+    expect(await chooseAndLoad("sv")).toEqual({
+      lang: "sv",
+      reload: message("sv", "cmReload")
+    });
+  });
+
+  test("Another language tag takes its primary language's messages", async () => {
+    expect(await chooseAndLoad("other", "fr-CA")).toEqual({
+      lang: "fr-CA",
+      reload: message("fr", "cmReload")
+    });
+  });
+
+  test("A language the extension has no messages for is in English", async () => {
+    expect(await chooseAndLoad("other", "de")).toEqual({
+      lang: "de",
+      reload: message("en", "cmReload")
+    });
+  });
+
+  test("An invalid language tag isn't saved", async () => {
+    await chooseAndLoad("other", "de");
+    await popup.fill("#mapLanguageTag", "not a tag!");
+    await popup.press("#mapLanguageTag", "Tab");
+    await expect(popup.locator("#mapLanguageTag")).toHaveAttribute("aria-invalid", "true");
+    expect(await storedLang()).toBe("de");
+  });
+
+  test("The browser's language again", async () => {
+    expect(await chooseAndLoad("")).toEqual({
+      lang: "en",
+      reload: message("en", "cmReload")
+    });
   });
 });

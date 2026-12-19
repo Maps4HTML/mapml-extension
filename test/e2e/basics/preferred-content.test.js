@@ -35,13 +35,9 @@ test.describe("Preferred content test", () => {
         // "page" is the extension popup, hasn't been closed so still open in a 
         // browser tab somewhere...
         await page.bringToFront();
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Tab"); // tab to the content preference select
+        // the content preference select, focused as Tab would reach it (the
+        // popup's fields change, so counting Tabs breaks)
+        await page.locator("#contentPreference").focus();
         await page.keyboard.press("ArrowDown"); 
         await page.keyboard.press("ArrowDown"); 
         await page.keyboard.press("ArrowDown"); // features is third in the list
@@ -59,14 +55,9 @@ test.describe("Preferred content test", () => {
     
     test("Multiple preferences can be expressed by user", async () => {
       await page.bringToFront();
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab"); 
+      // the content preference select, focused as Tab would reach it (the
+      // popup's fields change, so counting Tabs breaks)
+      await page.locator("#contentPreference").focus();
       // features is currently selected, so need a tricky set of key presses
       await page.keyboard.press("ArrowUp"); 
       await page.keyboard.press("ArrowUp"); 
@@ -84,14 +75,9 @@ test.describe("Preferred content test", () => {
     });
     test("Multiple disjoint preferences can be expressed by user", async () => {
       await page.bringToFront();
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab"); 
+      // the content preference select, focused as Tab would reach it (the
+      // popup's fields change, so counting Tabs breaks)
+      await page.locator("#contentPreference").focus();
       await page.keyboard.press("ArrowUp"); 
       await page.keyboard.press("ArrowUp"); 
       await page.keyboard.press(" "); // select tiles option
