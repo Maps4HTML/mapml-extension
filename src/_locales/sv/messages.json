@@ -7,6 +7,11 @@
     "message": "Ett tillägg för mapml-viewer"
   },
 
+  "lang": {
+    "message": "sv",
+    "description": "The language of these messages (a BCP 47 tag): maps choose between <map-link hreflang> alternatives by it. Not to be translated."
+  },
+
   "cmBack": {
     "message": "Bakåt"
   },
