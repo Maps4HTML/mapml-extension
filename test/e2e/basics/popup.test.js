@@ -76,10 +76,12 @@ test.describe("Popup test", () => {
 
         const viewer = newPage.locator('mapml-viewer');
         
-        const featureIndexOverlayOutputExists = await viewer.evaluate((viewer) => viewer.shadowRoot.querySelector('.mapml-feature-index') !== null); 
-        expect(featureIndexOverlayOutputExists).toBe(false);
+        // The feature index overlay is always in the map, but off and hidden
+        expect(await viewer.evaluate((viewer) => viewer.featureIndex)).toBe(false);
+        await expect(newPage.locator('.mapml-feature-index-box')).toBeHidden();
 
-        const announceZoomOutput = newPage.locator('.mapml-screen-reader-output');
+        // When off, the feature index output is a .mapml-screen-reader-output too
+        const announceZoomOutput = newPage.locator('.mapml-screen-reader-output:not(.mapml-feature-index)');
         const announceZoomOutputContentExists = await announceZoomOutput.evaluate((output) => output.textContent !== "");
         expect(announceZoomOutputContentExists).toBe(false);
 
