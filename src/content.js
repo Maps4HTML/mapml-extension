@@ -6,13 +6,30 @@ if (viewerScript){
 }*/
 
 /**
- * Appends the map-options element to the documents head, used to initialize M.options.
- * The map scripts read it once, as they run, which can be before the page is
- * parsed (a module script inserted by a script runs as soon as it loads), so
- * it goes in as soon as the options are read and there is a <head>.
+ * The map-options element, used to initialize M.options. The map scripts read
+ * it once, as they run, which can be before the options are read (they can
+ * only be read asynchronously) or the page is parsed (a cached script, or a
+ * module script inserted by a script, runs as soon as it can). So it goes in
+ * at once, empty and pending: a map script that finds it pending waits for it
+ * to be filled in (fillMapOptions), and one that doesn't wait reads {}.
+ * An XML document (a MapML document) gets none.
  */
-function appendMapOptions(obj) {
-  let mapOptionsElem = document.createElement("map-options");
+const mapOptionsElem = /^(text\/html|application\/xhtml\+xml)$/.test(document.contentType) &&
+  document.documentElement ? document.createElement("map-options") : null;
+if (mapOptionsElem) {
+  mapOptionsElem.setAttribute("pending", "");
+  mapOptionsElem.textContent = "{}";
+  (document.head || document.documentElement).appendChild(mapOptionsElem);
+  whenHead(() => {
+    if (mapOptionsElem.parentNode === document.documentElement) document.head.appendChild(mapOptionsElem);
+  });
+}
+
+/**
+ * Fills in the map-options element with the options, in the head, and says
+ * it's no longer pending.
+ */
+function fillMapOptions(obj) {
   let options = obj.options || {};
 
   let msgs = ["lang", "cmBack", "cmForward", "cmReload", "cmToggleControls", 
@@ -47,7 +64,10 @@ function appendMapOptions(obj) {
   if (chosen) options.locale.lang = chosen.lang;
 
   mapOptionsElem.innerHTML = JSON.stringify(options);
-  document.head.appendChild(mapOptionsElem);
+  if (mapOptionsElem.parentNode !== document.head) document.head.appendChild(mapOptionsElem);
+  mapOptionsElem.removeAttribute("pending");
+  filled = true;
+  removeMapOptions();
 }
 
 function whenHead(callback) {
@@ -63,15 +83,25 @@ function whenHead(callback) {
   window.addEventListener("load", () => observer.disconnect(), { once: true });
 }
 
-chrome.storage.local.get(["options", "mapLocale"]).then((obj) => whenHead(() => appendMapOptions(obj)));
+let filled = false;
+let loaded = false;
+
+if (mapOptionsElem) {
+  chrome.storage.local.get(["options", "mapLocale"])
+    .catch(() => ({}))
+    .then((obj) => whenHead(() => fillMapOptions(obj)));
+  window.addEventListener("load", () => {
+    loaded = true;
+    removeMapOptions();
+  }, {once: true});
+}
 
 /**
- * Removes the map-options element from the document head after it's been used:
- * once the page has loaded, as the page's scripts, including those inserted
- * by scripts, have then run
+ * Removes the map-options element after it's been used: once it's filled in
+ * and the page has loaded, as the page's scripts, including those inserted by
+ * scripts, have then run. In a later task, so that the map scripts waiting
+ * for it to be filled in, which resume in microtasks, read it first.
  */
-window.addEventListener("load", () => {
-  if(!document.head) return;
-  let mapOptions = document.head.querySelector("map-options");
-  if (mapOptions) document.head.removeChild(mapOptions);
-}, {once: true});
+function removeMapOptions() {
+  if (filled && loaded) setTimeout(() => mapOptionsElem.remove());
+}

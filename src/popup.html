@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <script src="popup.js"></script>
+  <style>
+    /* Compact, so that the popup fits without a scrollbar */
+    .card-body { padding: .75rem; }
+    .form-label { margin-bottom: .25rem; }
+    .form-select + .form-label { margin-top: .5rem; }
+  </style>
 </head>
-<body style="min-width: 18rem; overflow: hidden;">
-<div class="container pt-3 pb-3">
+<body style="width: 44rem; overflow: hidden;">
+<div class="container-fluid pt-3 pb-3">
   <h4>MapML Extension</h4>
 
-  <div class="card mb-2">
+  <div class="row row-cols-2 g-2">
+  <div class="col">
+  <div class="card h-100">
     <div class="card-body">
       <h6 class="card-title">General Settings</h6>
       <div class="form-check form-switch">
@@ -37,7 +45,9 @@
       </div>
     </div>
   </div>
-  <div class="card">
+  </div>
+  <div class="col">
+  <div class="card h-100">
     <div class="card-body">
       <h6 class="card-title">Accessibility Settings</h6>
       <div class="form-check form-switch">
@@ -58,11 +68,13 @@
 
     </div>
   </div>
-  <div class="card">
+  </div>
+  <div class="col">
+  <div class="card h-100">
     <div class="card-body">
       <h6 class="card-title">Content Preferences</h6>
       <div>
-        <label class="form-label" for="content-prefs">Preferred map content type: </label>
+        <label class="form-label" for="contentPreference">Preferred map content type: </label>
         <select class="form-select form-select-sm" multiple id="contentPreference">
           <option value="image">Images</option>
           <option value="tile">Tiles</option>
@@ -72,7 +84,9 @@
       </div>
     </div>
   </div>
-  <div class="card">
+  </div>
+  <div class="col">
+  <div class="card h-100">
     <div class="card-body">
       <h6 class="card-title">Language</h6>
       <div>
@@ -87,7 +101,7 @@
           <option value="other">Other…</option>
         </select>
         <div id="mapLanguageOther" hidden>
-          <label class="form-label" for="mapLanguageTag">Language tag: </label>
+          <label class="form-label mt-2" for="mapLanguageTag">Language tag: </label>
           <input class="form-control form-control-sm" type="text" id="mapLanguageTag"
                  placeholder="e.g. de, fr-CA" autocomplete="off" spellcheck="false"
                  aria-describedby="mapLanguageTagHelp">
@@ -103,7 +117,8 @@
       </div>
     </div>
   </div>
-
+  </div>
+  </div>
 
 </div>
 
