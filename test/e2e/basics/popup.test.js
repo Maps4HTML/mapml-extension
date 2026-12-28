@@ -64,6 +64,12 @@ test.describe("Popup test", () => {
         await page.keyboard.press("Space");
         await page.keyboard.press("Shift+Tab");
         await page.keyboard.press("Space");
+        // Render MapML resources is on or off at first, depending on whether
+        // the extension had stored its default options when the popup opened.
+        // Focus goes back to Announce Zoom, where the next tests expect it.
+        await page.locator("#renderMap").uncheck();
+        await page.locator("#announceMovement").focus();
+        await expect.poll(() => savedOption("renderMap")).toBe(false);
 
         await page.waitForTimeout(1000);
         let newPage = await context.newPage();
@@ -85,9 +91,12 @@ test.describe("Popup test", () => {
         const announceZoomOutputContentExists = await announceZoomOutput.evaluate((output) => output.textContent !== "");
         expect(announceZoomOutputContentExists).toBe(false);
 
-        await newPage.goto("https://geogratis.gc.ca/mapml/en/cbmtile/cbmt/?alt=xml", { waitUntil: "domcontentloaded" });
-        const map = await page.$("xpath=//html/body/mapml-viewer");
-        expect(map).toEqual(null);
+        // "Render MapML resources" is off: a MapML document from another
+        // origin, served as application/xml, isn't rendered
+        await newPage.goto("http://127.0.0.1:30002/test/e2e/data/remote.mapml?alt=xml", { waitUntil: "load" });
+        await newPage.waitForTimeout(1000);
+        await expect(newPage.locator("mapml-viewer")).toHaveCount(0);
+        await newPage.close();
     });
 
     test("Change coordinate system for copying location", async () => {
